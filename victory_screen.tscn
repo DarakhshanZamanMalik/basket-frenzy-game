@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://cat1y4gamcow"]
+
+[ext_resource type="Script" uid="uid://djay1v4yean0p" path="res://victory_screen.gd" id="1_r8dr5"]
+[ext_resource type="Texture2D" uid="uid://21yxo73k4umk" path="res://assets/images/79e12af0e4893083a0e49cd3d05baac4.png" id="2_ed3bb"]
+[ext_resource type="Texture2D" uid="uid://cw36fftwalmx0" path="res://assets/images/4ee12ded493c67d91e3a7a0d93dc0592.png" id="2_rax26"]
+[ext_resource type="Texture2D" uid="uid://csox1kmfqn4e0" path="res://assets/images/candy3.png" id="4_hvtdh"]
+[ext_resource type="Texture2D" uid="uid://dyfnphtbp7px0" path="res://assets/images/42c4fe860e32a586203e090c52d49bb0.png" id="4_ik8t4"]
+[ext_resource type="Texture2D" uid="uid://c5tk4di3sel2h" path="res://assets/images/9e5c1df2994547df70eae5ac4bdd45f1.png" id="5_n5yoo"]
+[ext_resource type="Texture2D" uid="uid://bnvrnv6162y80" path="res://assets/images/cf5e8859a9bbbf16c2fcc52ed5216f14.png" id="6_ed3bb"]
+
+[sub_resource type="SystemFont" id="SystemFont_n5yoo"]
+
+[node name="VictoryScreen" type="Control" unique_id=1986422601]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r8dr5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1550296228]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=950073484]
+modulate = Color(0.6130511, 0.24476656, 1.347661e-06, 1)
+layout_mode = 0
+offset_left = -25.0
+offset_top = 227.0
+offset_right = 556.0
+offset_bottom = 758.0
+texture = ExtResource("2_ed3bb")
+expand_mode = 1
+
+[node name="StarsContainer" type="HBoxContainer" parent="." unique_id=2086700282]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 304.0
+offset_right = 376.0
+offset_bottom = 385.0
+theme_override_constants/separation = 8
+
+[node name="StarsRect" type="TextureRect" parent="StarsContainer" unique_id=126078598]
+clip_contents = true
+custom_minimum_size = Vector2(66, 0)
+layout_mode = 2
+texture = ExtResource("2_rax26")
+expand_mode = 1
+
+[node name="StarsRect2" type="TextureRect" parent="StarsContainer" unique_id=931614057]
+clip_contents = true
+custom_minimum_size = Vector2(66, 0)
+layout_mode = 2
+texture = ExtResource("4_hvtdh")
+expand_mode = 1
+
+[node name="StarsRect3" type="TextureRect" parent="StarsContainer" unique_id=1467736582]
+clip_contents = true
+custom_minimum_size = Vector2(66, 0)
+layout_mode = 2
+texture = ExtResource("4_ik8t4")
+expand_mode = 1
+
+[node name="VictoryLabel" type="Label" parent="." unique_id=415470644]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 382.0
+offset_right = 464.0
+offset_bottom = 469.0
+theme_override_colors/font_color = Color(0.99999994, 0.9459223, 0.99538535, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(1, 0, 0.9764706, 1)
+theme_override_fonts/font = SubResource("SystemFont_n5yoo")
+theme_override_font_sizes/font_size = 63
+text = "YOU WON!"
+
+[node name="CharacterRect" type="TextureRect" parent="." unique_id=961302820]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 555.0
+offset_right = 350.0
+offset_bottom = 682.0
+texture = ExtResource("5_n5yoo")
+expand_mode = 1
+
+[node name="NextLevelButton" type="Button" parent="." unique_id=1021866241]
+process_mode = 3
+layout_mode = 0
+offset_left = 285.0
+offset_top = 479.0
+offset_right = 430.0
+offset_bottom = 536.0
+text = "Next Level"
+
+[node name="TextureRect2" type="TextureRect" parent="NextLevelButton" unique_id=1134735622]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -26.0
+offset_right = 159.0
+offset_bottom = 85.0
+texture = ExtResource("6_ed3bb")
+expand_mode = 1
+
+[node name="Label2" type="Label" parent="NextLevelButton" unique_id=252653745]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 147.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 29
+text = "Next Level"
+
+[node name="PlayAgainButton" type="Button" parent="." unique_id=1202426034]
+process_mode = 3
+layout_mode = 0
+offset_left = 105.0
+offset_top = 488.0
+offset_right = 251.0
+offset_bottom = 543.0
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="PlayAgainButton" unique_id=1024179717]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -35.0
+offset_right = 154.0
+offset_bottom = 76.0
+texture = ExtResource("6_ed3bb")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="PlayAgainButton" unique_id=1269318731]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 143.0
+offset_bottom = 43.0
+theme_override_font_sizes/font_size = 28
+text = "Play Again"
+
+[connection signal="pressed" from="NextLevelButton" to="." method="_on_next_level_button_pressed"]
+[connection signal="pressed" from="PlayAgainButton" to="." method="_on_play_again_button_pressed"]

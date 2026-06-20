@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://clpdxfs8wi0oc"]
+
+[ext_resource type="Script" uid="uid://ctyd5jmvbwvxj" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://curs88rsye5i5" path="res://assets/images/e8cf8f86585a8dcd21608f0083007b16.png" id="2_onrkg"]
+[ext_resource type="AudioStream" uid="uid://bcffafwxdpahq" path="res://assets/audio/ball.mp3" id="3_sweqy"]
+[ext_resource type="AudioStream" uid="uid://cf5wjfvo0barp" path="res://assets/audio/bomb.mp3" id="4_2hs0m"]
+[ext_resource type="AudioStream" uid="uid://ckkb3urt2dbd7" path="res://assets/audio/magnet.mp3" id="5_1jxqw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+size = Vector2(101.5, 55)
+
+[node name="player" type="CharacterBody2D" unique_id=1717677256]
+script = ExtResource("1_4flbx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1942569905]
+position = Vector2(6.7198935, 0.13909487)
+scale = Vector2(0.11637347, 0.15344582)
+texture = ExtResource("2_onrkg")
+offset = Vector2(11, 11)
+
+[node name="AreaCollisionShape2D" type="CollisionShape2D" parent="." unique_id=165469387]
+position = Vector2(8.5, 2.5)
+shape = SubResource("RectangleShape2D_onrkg")
+debug_color = Color(1, 0, 0.48235294, 0.41960785)
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1838097228]
+
+[node name="AreaCollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1385432390]
+position = Vector2(12, 5)
+shape = SubResource("RectangleShape2D_onrkg")
+debug_color = Color(1, 0, 0.48235294, 0.41960785)
+
+[node name="CatchSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1176748910]
+stream = ExtResource("3_sweqy")
+
+[node name="BombSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=605574927]
+stream = ExtResource("4_2hs0m")
+
+[node name="MagnetSoundPlayer" type="AudioStreamPlayer2D" parent="." unique_id=900296303]
+stream = ExtResource("5_1jxqw")

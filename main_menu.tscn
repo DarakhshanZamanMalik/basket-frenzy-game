@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://coevjp7xvshi7"]
+
+[ext_resource type="Script" uid="uid://0o2akwfhpy7r" path="res://main_menu.gd" id="1_dy7ct"]
+[ext_resource type="Texture2D" uid="uid://bpunlpb3jmd04" path="res://assets/images/c645c15efc075ffcdb8efebeba38bc5e.jpg" id="2_0o4t1"]
+[ext_resource type="Texture2D" uid="uid://d3i28j3eiluao" path="res://assets/images/DASH-ZONE-5-19-2026.png" id="3_0k4wn"]
+[ext_resource type="Texture2D" uid="uid://5uqiwuoaehvw" path="res://assets/images/BASKET-FRENZY-6-19-2026.png" id="4_j5v2v"]
+[ext_resource type="Texture2D" uid="uid://bnvrnv6162y80" path="res://assets/images/cf5e8859a9bbbf16c2fcc52ed5216f14.png" id="5_iotk1"]
+[ext_resource type="Texture2D" uid="uid://dhw28cq4k20h7" path="res://assets/images/candy10.png" id="6_dy7ct"]
+[ext_resource type="Texture2D" uid="uid://bu6pike27u7nf" path="res://assets/images/candy2.png" id="6_w44g7"]
+[ext_resource type="Texture2D" uid="uid://cw36fftwalmx0" path="res://assets/images/4ee12ded493c67d91e3a7a0d93dc0592.png" id="7_0o4t1"]
+[ext_resource type="Texture2D" uid="uid://c7plofv1tyb5f" path="res://assets/images/candy5.png" id="8_0k4wn"]
+
+[sub_resource type="SystemFont" id="SystemFont_oiatc"]
+
+[node name="MainMenu" type="Control" unique_id=956512253]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dy7ct")
+
+[node name="MenuBackground" type="TextureRect" parent="." unique_id=640560391]
+layout_mode = 0
+offset_right = 736.0
+offset_bottom = 1309.0
+texture = ExtResource("2_0o4t1")
+
+[node name="BrandLogoRect" type="TextureRect" parent="." unique_id=1173012490]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 410.0
+offset_right = 538.0
+offset_bottom = 622.0
+texture = ExtResource("3_0k4wn")
+expand_mode = 1
+
+[node name="GameLogoRect" type="TextureRect" parent="." unique_id=1615247116]
+visible = false
+layout_mode = 0
+offset_left = 48.0
+offset_top = 85.0
+offset_right = 484.0
+offset_bottom = 403.0
+texture = ExtResource("4_j5v2v")
+expand_mode = 1
+
+[node name="SeparateBall1" type="TextureRect" parent="." unique_id=2128583020]
+visible = false
+custom_minimum_size = Vector2(77, 77)
+layout_mode = 0
+offset_left = 419.0
+offset_top = 73.0
+offset_right = 496.0
+offset_bottom = 150.0
+texture = ExtResource("6_w44g7")
+expand_mode = 1
+
+[node name="SeparateBall2" type="TextureRect" parent="." unique_id=1783515806]
+visible = false
+custom_minimum_size = Vector2(77, 77)
+layout_mode = 0
+offset_left = 53.0
+offset_top = 311.0
+offset_right = 130.0
+offset_bottom = 388.0
+texture = ExtResource("6_w44g7")
+expand_mode = 1
+
+[node name="BallsContainer" type="HBoxContainer" parent="." unique_id=1605910499]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 101.0
+offset_top = 754.0
+offset_right = -43.0
+offset_bottom = -83.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 5
+
+[node name="Ball3" type="TextureRect" parent="BallsContainer" unique_id=851878450]
+custom_minimum_size = Vector2(99, 88)
+layout_mode = 2
+texture = ExtResource("6_dy7ct")
+expand_mode = 1
+
+[node name="Ball5" type="TextureRect" parent="BallsContainer" unique_id=2054160799]
+custom_minimum_size = Vector2(155, 111)
+layout_mode = 2
+texture = ExtResource("7_0o4t1")
+expand_mode = 1
+
+[node name="Ball4" type="TextureRect" parent="BallsContainer" unique_id=96231495]
+custom_minimum_size = Vector2(99, 88)
+layout_mode = 2
+texture = ExtResource("8_0k4wn")
+expand_mode = 1
+
+[node name="PlayButton" type="Button" parent="." unique_id=1913834870]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 402.0
+offset_right = 407.0
+offset_bottom = 675.0
+icon = ExtResource("5_iotk1")
+flat = true
+expand_icon = true
+
+[node name="Label" type="Label" parent="PlayButton" unique_id=2090852181]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 99.0
+offset_right = 372.0
+offset_bottom = 220.0
+theme_override_fonts/font = SubResource("SystemFont_oiatc")
+theme_override_font_sizes/font_size = 66
+text = "PLAY"
+
+[node name="QuitButton" type="Button" parent="." unique_id=783836845]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 527.0
+offset_right = 416.0
+offset_bottom = 800.0
+icon = ExtResource("5_iotk1")
+flat = true
+expand_icon = true
+
+[node name="Label" type="Label" parent="QuitButton" unique_id=1194606639]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 92.0
+offset_right = 363.0
+offset_bottom = 213.0
+theme_override_fonts/font = SubResource("SystemFont_oiatc")
+theme_override_font_sizes/font_size = 66
+text = "Quit"
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

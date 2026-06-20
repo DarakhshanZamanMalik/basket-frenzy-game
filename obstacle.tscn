@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b5oighyinhl17"]
+
+[ext_resource type="Script" uid="uid://cntesaeavfbgo" path="res://obstacle.gd" id="1_aubd6"]
+[ext_resource type="Texture2D" uid="uid://b1x6qra8ijpuv" path="res://assets/images/f.png" id="2_aubd6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aubd6"]
+radius = 32.202484
+
+[node name="Obstacle" type="Area2D" unique_id=1182854042]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_aubd6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1091854284]
+position = Vector2(60, 245.49998)
+scale = Vector2(0.030714286, 0.03164161)
+texture = ExtResource("2_aubd6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1162257177]
+position = Vector2(60, 254)
+shape = SubResource("CircleShape2D_aubd6")
+debug_color = Color(0.8730098, 0, 0.24016389, 0.41960785)
